@@ -1,0 +1,109 @@
+{
+  "$schema": "./motion-tokens.schema.json",
+  "version": "1.0.0",
+  "provenance": "tested",
+  "packages": {
+    "gsap": "3.15.1",
+    "@gsap/react": "2.1.2",
+    "lenis": "1.3.28",
+    "ogl": "1.0.11",
+    "three": {
+      "pinnedTarget": "0.187.0",
+      "installed": false,
+      "rule": "Install only when an approved blueprint section requires 3D/WebGL setpieces; log in docs/deviations.md."
+    }
+  },
+  "gsapLicensing": {
+    "verifiedDate": "2026-12-02",
+    "verifiedFrom": [
+      "node_modules/gsap/package.json (v3.15.1, Standard 'no charge' license)",
+      "node_modules/gsap/README.md (All Webflow-backed bonus plugins 100% free incl. commercial use)",
+      "https://gsap.com/pricing/ (HTTP 200 via headless Playwright)"
+    ],
+    "allowed_plugins": [
+      "ScrollTrigger",
+      "Flip",
+      "SplitText",
+      "Draggable",
+      "InertiaPlugin",
+      "CustomEase"
+    ]
+  },
+  "easings": {
+    "enter": "expo.out",
+    "exit": "power2.in",
+    "move": "power2.inOut",
+    "scrubbed": "none",
+    "popIn": "back.out(1.5)",
+    "uiCss": "cubic-bezier(0.2, 0, 0, 1)"
+  },
+  "durations": {
+    "micro": 0.25,
+    "microRange": [0.2, 0.35],
+    "popIn": 0.32,
+    "routeTransition": 0.42,
+    "routeTransitionRange": [0.35, 0.5],
+    "elementReveal": 0.95,
+    "elementRevealRange": [0.8, 1.2],
+    "heroIntro": 1.35,
+    "heroIntroRange": [1.0, 1.6],
+    "exitRatio": 0.65
+  },
+  "stagger": {
+    "lines": 0.08,
+    "words": 0.05,
+    "chars": 0.02,
+    "cardsMaxTotal": 0.6
+  },
+  "settle": {
+    "hero": 1.08,
+    "reveal": 1.16,
+    "recede": 0.94
+  },
+  "popIn": {
+    "fromScale": 0.92,
+    "toScale": 1.0,
+    "ease": "back.out(1.5)",
+    "duration": 0.32
+  },
+  "pressed": {
+    "scale": 0.975,
+    "duration": 0.14
+  },
+  "lenis": {
+    "lerp": 0.085,
+    "dragDecelerationPerMs": 0.998,
+    "dragClickThresholdPx": 6
+  },
+  "springPresets": {
+    "smooth": {
+      "duration": 0.5,
+      "bounce": 0.0,
+      "dampingRatio": 1.0,
+      "note": "Critically damped; zero overshoot"
+    },
+    "snappy": {
+      "duration": 0.3,
+      "bounce": 0.0,
+      "dampingRatio": 1.0,
+      "note": "Fast critically damped UI settle"
+    },
+    "bouncy": {
+      "duration": 0.45,
+      "bounce": 0.25,
+      "dampingRatio": 0.75,
+      "note": "Playful underdamped settle; avoid on serious hardware CTAs"
+    }
+  },
+  "caps": {
+    "pinnedScenesMax": 2,
+    "monumentalTypeMax": 2,
+    "setpiece": {
+      "heavyWebGL3DMax": 1,
+      "lightDOMMax": 2
+    },
+    "glitchFlashesPerSecMax": 3,
+    "dprMax": 2,
+    "moodCanvasSizePx": 64
+  }
+}

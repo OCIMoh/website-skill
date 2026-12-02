@@ -1,0 +1,171 @@
+{
+  "project": "Keyboardy",
+  "provenance": "read",
+  "motionLanguage": {
+    "personality": ["weighted", "mechanical", "restrained"],
+    "easings": { "enter": "expo.out", "exit": "power2.in", "move": "power2.inOut", "scrubbed": "none" },
+    "durations": { "micro": 0.25, "popIn": 0.32, "routeTransition": 0.42, "elementReveal": 0.95, "heroIntro": 1.35 },
+    "reveals": { "text": "masked-text-reveal", "image": "mask-transition", "section": "hard" },
+    "signatureMoment": "letter-portal",
+    "reducedMotionFallback": "Static high-contrast plates, 0px displacement, disabled sticky travel and keydown shockwaves."
+  },
+  "sections": [
+    {
+      "section": "Scene 01 — Navbar",
+      "component": "Navbar.tsx",
+      "triggerId": null,
+      "tone": "dark",
+      "intensity": 2,
+      "pin_travel_vh": 0,
+      "join_type": "hard",
+      "giant_type": false,
+      "is_pinned": false,
+      "component_contract": "CONTRACT-NAV",
+      "assets": [],
+      "effects": [{ "id": "lenis-sync", "slot": "root-scroll" }],
+      "fallbacks": "Static fixed obsidian bar; native focus/click links.",
+      "setpiece_id": null
+    },
+    {
+      "section": "Scene 02 — Hero Threshold & Letter Portal",
+      "component": "HeroThreshold.tsx",
+      "triggerId": "hero-scroll",
+      "tone": "dark",
+      "intensity": 8,
+      "pin_travel_vh": 85,
+      "join_type": "active",
+      "giant_type": true,
+      "is_pinned": false,
+      "component_contract": "CONTRACT-HERO",
+      "assets": ["public/images/hero-plinth/Mechanical_keyboard_on_stone_plinth_c2399354.webp"],
+      "effects": [
+        { "id": "masked-text-reveal", "slot": "hero-h1" },
+        { "id": "liquid-motion", "slot": "hero-plinth-canvas" },
+        { "id": "letter-portal", "slot": "hero-svg-portal" }
+      ],
+      "fallbacks": "Static crisp hero .webp with full eyebrow subline and normal scroll cut.",
+      "setpiece_id": "liquid-motion"
+    },
+    {
+      "section": "Scene 03 — Warm Bone Manifesto",
+      "component": "Manifesto.tsx",
+      "triggerId": "manifesto-scrub",
+      "tone": "light",
+      "intensity": 4,
+      "pin_travel_vh": 0,
+      "join_type": "hard",
+      "giant_type": false,
+      "is_pinned": false,
+      "component_contract": "CONTRACT-HERO",
+      "assets": ["public/images/studio-product/Mechanical_keyboard_on_studio_su…_ca2c34bf.webp"],
+      "effects": [{ "id": "kinetic-ink-fill", "slot": "manifesto-copy" }],
+      "fallbacks": "Full-contrast static Warm Bone thesis statement.",
+      "setpiece_id": null
+    },
+    {
+      "section": "Scene 04 — Four Footprints Carousel",
+      "component": "FootprintStrip.tsx",
+      "triggerId": null,
+      "tone": "dark",
+      "intensity": 6,
+      "pin_travel_vh": 0,
+      "join_type": "hard",
+      "giant_type": false,
+      "is_pinned": false,
+      "component_contract": "CONTRACT-CAROUSEL",
+      "assets": ["public/images/studio-product/Custom_mechanical_keyboard_produ…_c0e03b61.webp"],
+      "effects": [{ "id": "seamless-loop", "slot": "footprint-track" }],
+      "fallbacks": "Horizontal snap carousel + Prev/Next buttons + WCAG Pause toggle.",
+      "setpiece_id": null
+    },
+    {
+      "section": "Scene 05 — Macro Hardware Story",
+      "component": "MacroInspector.tsx",
+      "triggerId": "macro-scroll",
+      "tone": "dark",
+      "intensity": 8,
+      "pin_travel_vh": 170,
+      "join_type": "bridge",
+      "giant_type": false,
+      "is_pinned": true,
+      "component_contract": "CONTRACT-INSPECTOR",
+      "assets": ["public/images/macro-details/Aluminium_keyboard_rotary_control_8b86619c.webp"],
+      "effects": [
+        { "id": "sticky-scrub-scene", "slot": "macro-stage" },
+        { "id": "doorway-arch", "slot": "macro-doorways" },
+        { "id": "line-draw", "slot": "crosshair-leader" }
+      ],
+      "fallbacks": "Static tablist switching 4 macro plates with full SVG callout leaders.",
+      "setpiece_id": null
+    },
+    {
+      "section": "Scene 05b — Studio Wall",
+      "component": "StudioWall.tsx",
+      "triggerId": null,
+      "tone": "light",
+      "intensity": 4,
+      "pin_travel_vh": 0,
+      "join_type": "hard",
+      "giant_type": false,
+      "is_pinned": false,
+      "component_contract": "CONTRACT-SPEC-TABLE",
+      "assets": ["public/images/chassis-engineering/Aluminium_keyboard_chassis_on_su…_bdfb33e0.webp"],
+      "effects": [
+        { "id": "parallax", "slot": "wall-columns" },
+        { "id": "mask-transition", "slot": "wall-frames" }
+      ],
+      "fallbacks": "Static multi-column masonry wall.",
+      "setpiece_id": null
+    },
+    {
+      "section": "Scene 06 — Dual-Track Contact Sheet",
+      "component": "KineticMarquee.tsx",
+      "triggerId": null,
+      "tone": "dark",
+      "intensity": 6,
+      "pin_travel_vh": 0,
+      "join_type": "hard",
+      "giant_type": false,
+      "is_pinned": false,
+      "component_contract": "CONTRACT-CAROUSEL",
+      "assets": ["public/images/macro-details/Custom_mechanical_keyboard_close_up_070e8fbd.webp"],
+      "effects": [{ "id": "seamless-loop", "slot": "contact-tracks" }],
+      "fallbacks": "Static dual strips + WCAG 2.2.2 Pause/Play control.",
+      "setpiece_id": null
+    },
+    {
+      "section": "Scene 07 — 3D Perspective Ring",
+      "component": "Carousel3D.tsx",
+      "triggerId": "ring-scroll",
+      "tone": "dark",
+      "intensity": 8,
+      "pin_travel_vh": 140,
+      "join_type": "bridge",
+      "giant_type": true,
+      "is_pinned": true,
+      "component_contract": "CONTRACT-CAROUSEL",
+      "assets": ["public/images/hero-plinth/Aluminum_keyboard_chassis_on_plinth_b632d2d5.webp"],
+      "effects": [{ "id": "sticky-scrub-scene", "slot": "ring-stage" }],
+      "fallbacks": "Static horizontal ring grid + Prev/Next controls.",
+      "setpiece_id": null
+    },
+    {
+      "section": "Scene 08 — Closing Act & Spec Index",
+      "component": "ClosingAct.tsx",
+      "triggerId": null,
+      "tone": "light",
+      "intensity": 4,
+      "pin_travel_vh": 0,
+      "join_type": "hard",
+      "giant_type": false,
+      "is_pinned": false,
+      "component_contract": "CONTRACT-SPEC-TABLE",
+      "assets": ["public/images/workstation/Mechanical_keyboard_on_dark_work…_8b9dd571.webp"],
+      "effects": [
+        { "id": "doorway-arch", "slot": "closing-family" }
+      ],
+      "fallbacks": "Keyboard/click inline image previews + static OrderDrawer confirmation.",
+      "setpiece_id": null
+    }
+  ]
+}

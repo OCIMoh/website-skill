@@ -1,0 +1,303 @@
+# Reference Ledger (refs/ledger.yaml)
+# Provenance enum: read | snippet-only | memory | tested | human-verified | unverified
+version: 1
+entries:
+  - id: REF-GSAP-ST
+    effect: lenis-sync / parallax / sticky-scrub-scene
+    source: https://gsap.com/docs/v3/Plugins/ScrollTrigger/
+    provenance: read
+    copied:
+      - ScrollTrigger scrub sync pattern via ScrollTrigger.update
+    changed:
+      - Uses CSS position:sticky outer tracks instead of pin:true
+    licence_note: GSAP Standard No-Charge License (gsap@3.15.1)
+
+  - id: REF-LENIS
+    effect: lenis-sync
+    source: https://github.com/darkroomengineering/lenis
+    provenance: read
+    copied:
+      - lenis.on("scroll", ScrollTrigger.update) + single gsap.ticker loop
+    changed:
+      - Configured lerp from motion-tokens.json (0.085)
+    licence_note: MIT License (lenis@1.3.28)
+
+  - id: REF-GSAP-SPLIT
+    effect: masked-text-reveal
+    source: https://gsap.com/docs/v3/Plugins/SplitText/
+    provenance: read
+    copied:
+      - Masked overflow-hidden yPercent slide reveal concept
+    changed:
+      - Uses manual semantic span line wrappers + motion-tokens stagger/ease
+    licence_note: GSAP Standard No-Charge License
+
+  - id: REF-KBD-MASK
+    effect: mask-transition
+    source: .agent/skills/web-06-motion/references/awwwards-motion-recipes.md
+    provenance: read
+    copied:
+      - clip-path inset() bottom-up reveal + inner scale settle
+    changed:
+      - Unified settle scale to tokens.settle.reveal (1.16)
+    licence_note: Workspace internal recipe
+
+  - id: REF-KBD-STICKY
+    effect: sticky-scrub-scene
+    source: .agent/skills/animaxxing/references/recipes/doorways.md
+    provenance: read
+    copied:
+      - Sticky inner stage + outer vh scroll track pattern
+    changed:
+      - Uses tokens.easings.scrubbed ("none") and 25/50/25 dwell
+    licence_note: Workspace recipe
+
+  - id: REF-GSAP-LOOP
+    effect: seamless-loop
+    source: https://gsap.com/docs/v3/HelperFunctions/helpers/seamlessLoop/
+    provenance: tested
+    copied:
+      - horizontalLoop() wrap math + next/previous/toIndex API
+    changed:
+      - Vendored in lib/motion/horizontalLoop.ts with resize listener cleanup
+    licence_note: GSAP Standard No-Charge License
+
+  - id: REF-KBD-MANIFESTO
+    effect: kinetic-ink-fill
+    source: src/components/Manifesto.tsx
+    provenance: read
+    copied:
+      - Per-word span opacity 0.2 -> 1 scrub trigger
+    changed:
+      - Bound ScrollTrigger id manifesto-scrub for test harness
+    licence_note: Workspace component
+
+  - id: REF-GSAP-FLIP
+    effect: flip-layout
+    source: node_modules/gsap/Flip.js
+    provenance: read
+    copied:
+      - Flip.getState() -> Flip.from() API pattern
+    changed:
+      - Tokenized duration & ease; reduced-motion bypass
+    licence_note: GSAP Standard No-Charge License
+
+  - id: REF-CAT-FLIP3D
+    effect: flip-3d
+    source: .agent/skills/web-06-motion/references/motion-effects-catalog.md
+    provenance: read
+    copied:
+      - perspective + backface-visibility CSS 3D turn spec
+    changed:
+      - Click/tap parity requirement added
+    licence_note: Workspace catalog
+
+  - id: REF-WEBGL-WIPE
+    effect: liquid-transition
+    source: .agent/skills/animaxxing-webgl/references/recipes/uniform-effects.md
+    provenance: unverified
+    copied:
+      - uProgress GLSL mix concept
+    changed:
+      - Flagged requires_missing_pack: true due to missing image-planes.md
+    licence_note: Unresolved external animaxxing-webgl pack
+
+  - id: REF-PAVEL-FLUID
+    effect: liquid-motion / blueprint-reveal
+    source: https://github.com/PavelDoGreat/WebGL-Fluid-Simulation
+    provenance: read
+    copied:
+      - Offscreen FBO velocity splat / hover distortion concept
+    changed:
+      - Minimal OGL quad adapted in src/lib/oglPlane.ts on gsap.ticker
+    licence_note: MIT License
+
+  - id: REF-KBD-OGL
+    effect: liquid-motion / jelly-scroll
+    source: src/lib/oglPlane.ts
+    provenance: read
+    copied:
+      - Subdivided Plane + pointer lens + velocity wave shaders
+    changed:
+      - Bound to single gsap.ticker + IntersectionObserver pause
+    licence_note: Workspace WebGL module
+
+  - id: REF-TOKENS-POPIN
+    effect: pop-in
+    source: .agent/skills/web-06-motion/references/motion-tokens.json
+    provenance: tested
+    copied:
+      - 0.92 -> 1 scale, back.out(1.5), 0.32s spec
+    changed:
+      - Unified conflicting 0.92/0.94 and 1.4/1.5 drafts
+    licence_note: Workspace token
+
+  - id: REF-KBD-LINEDRAW
+    effect: line-draw
+    source: src/components/MacroInspector.tsx
+    provenance: read
+    copied:
+      - SVG pathLength="1" stroke-dashoffset animation
+    changed:
+      - Zero-plugin SVG default (no DrawSVGPlugin needed)
+    licence_note: Workspace component
+
+  - id: REF-CAT-SWEEP
+    effect: light-sweep
+    source: .agent/skills/web-06-motion/references/motion-effects-catalog.md
+    provenance: read
+    copied:
+      - Pseudo-element ::after translateX sheen
+    changed:
+      - Compositor transform-only constraint
+    licence_note: Workspace catalog
+
+  - id: REF-ANIMAXXING-DOORWAYS
+    effect: doorway-arch
+    source: .agent/skills/animaxxing/references/recipes/doorways.md
+    provenance: read
+    copied:
+      - archReveal, doorwayPassage, shapeFlight, archPolygon math
+    changed:
+      - Vendored standalone in lib/motion/doorways.ts
+    licence_note: Workspace synced helper
+
+  - id: REF-KBD-TYPEWRITER
+    effect: typewriter
+    source: .agent/skills/web-06-motion/references/motion-effects-catalog.md
+    provenance: read
+    copied:
+      - Zero-CLS ghost-sibling character reveal pattern
+    changed:
+      - Reserved for terminal/code beats only
+    licence_note: Workspace catalog
+
+  - id: REF-WEBGL-GLITCH
+    effect: glitch
+    source: .agent/skills/web-06-motion/references/motion-effects-catalog.md
+    provenance: read
+    copied:
+      - CSS clip-path inset horizontal slices + steps(2)
+    changed:
+      - Capped strictly at <= 3 flashes/sec (WCAG)
+    licence_note: Workspace catalog
+
+  - id: REF-CAT-BURST
+    effect: burst
+    source: .agent/skills/web-06-motion/references/motion-effects-catalog.md
+    provenance: read
+    copied:
+      - Pooled radial transform sprite burst (< 0.75s)
+    changed:
+      - Opt-in button feedback with static border fallback
+    licence_note: Workspace catalog
+
+  - id: REF-CAT-SHAKE
+    effect: impact-shake
+    source: .agent/skills/web-06-motion/references/motion-effects-catalog.md
+    provenance: read
+    copied:
+      - ±3px damped translate3d decay
+    changed:
+      - Disabled under prefers-reduced-motion
+    licence_note: Workspace catalog
+
+  - id: REF-ANIMAXXING-COUNT
+    effect: count-up
+    source: .agent/skills/animaxxing/references/recipes/counters-and-marquees.md
+    provenance: unverified
+    copied:
+      - Telemetry-only counter concept
+    changed:
+      - Flagged requires_missing_pack: true due to unvendored ../effect-restoration.md
+    licence_note: Unresolved external animaxxing pack
+
+  - id: REF-IMBRIZI-PARTICLES
+    effect: particle-scatter
+    source: https://github.com/brunoimbrizi/interactive-particles
+    provenance: read
+    copied:
+      - TouchTexture + BufferGeometry GPU displacement architecture
+    changed:
+      - Mobile cap <= 18k points + heavy setpiece cap 1/1
+    licence_note: MIT License
+
+  - id: REF-MATTER-DOM
+    effect: gravity-page
+    source: .agent/skills/web-06-motion/references/setpiece-recipes.md
+    provenance: snippet-only
+    copied:
+      - Matter.js elementBodyMap + MouseConstraint sync loop
+    changed:
+      - Enforced opt-in button + Reset control + wheel unbind
+    licence_note: MIT License (matter-js)
+
+  - id: REF-THREE-EXPLODED
+    effect: exploded-view
+    source: .agent/skills/web-06-motion/references/setpiece-recipes.md
+    provenance: snippet-only
+    copied:
+      - GLTFLoader named sub-mesh lerpVectors teardown pattern
+    changed:
+      - Paired with CSS sticky 25/50/25 dwell schedule
+    licence_note: Workspace spec
+
+  - id: REF-SIMON-ROAD
+    effect: page-road
+    source: https://bruno-simon.com/
+    provenance: snippet-only
+    copied:
+      - Interactive 3D vehicle terrain concept
+    changed:
+      - Added Skip-to-Index accessibility mandate
+    licence_note: Concept reference only
+
+  - id: REF-THREE-SPIN
+    effect: flavor-spin
+    source: .agent/skills/web-06-motion/references/setpiece-recipes.md
+    provenance: snippet-only
+    copied:
+      - Scrubbed rotation.y + preloaded texture swap pattern
+    changed:
+      - Synced data-variant theme tokens at dwell thresholds
+    licence_note: Workspace spec
+
+  - id: REF-CODROPS-TUBES
+    effect: photo-tunnel
+    source: https://tympanus.net/codrops/2017/05/09/infinite-tubes-with-three-js/
+    provenance: snippet-only
+    copied:
+      - CatmullRomCurve3 spline tunnel + damped travel concept
+    changed:
+      - Single ShaderPass velocity blur instead of stacked DOM filters
+    licence_note: Cloudflare 403 on automated GET
+
+  - id: REF-CODROPS-SPIRAL
+    effect: spiral-gallery
+    source: https://github.com/codrops/ScrollSpiral
+    provenance: read
+    copied:
+      - Helical trig placement + lerped drag offset
+    changed:
+      - Integrated 6px click threshold from motion-tokens.json
+    licence_note: MIT License
+
+  - id: REF-KBD-PORTAL
+    effect: letter-portal
+    source: src/components/HeroThreshold.tsx
+    provenance: read
+    copied:
+      - Inline SVG vector glyph zoom portal into Section 02 flood
+    changed:
+      - Documented shaped-scrub exception (power1.out -> power2.in)
+    licence_note: Workspace component
+
+  - id: REF-ROUTE-TRANSITION
+    effect: route-transition
+    source: .agent/skills/web-06-motion/references/awwwards-motion-recipes.md
+    provenance: read
+    copied:
+      - Curtain clip-path wipe + exitRatio timing for route & modal transitions
+    changed:
+      - Reads durations.routeTransition (0.42s) & durations.exitRatio (0.65) from motion-tokens.json
+    licence_note: Workspace internal recipe

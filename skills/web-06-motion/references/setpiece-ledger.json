@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "globalCaps": {
+    "heavyWebGL3DMax": 1,
+    "lightDOMMax": 2,
+    "pinnedScenesMax": 2,
+    "monumentalTypeMax": 2,
+    "pinTravelVhMax": 700
+  },
+  "setpieces": [
+    { "id": "particle-scatter", "name": "Particle Scatter", "class": "heavy_webgl_3d", "costToCap": 1 },
+    { "id": "blueprint-reveal", "name": "Blueprint Reveal", "class": "heavy_webgl_3d", "costToCap": 1 },
+    { "id": "gravity-page", "name": "Gravity Page", "class": "light_dom", "costToCap": 1 },
+    { "id": "exploded-view", "name": "Exploded View (DOM/Layered)", "class": "light_dom", "costToCap": 1 },
+    { "id": "jelly-scroll", "name": "Jelly Scroll (Clamped DOM)", "class": "light_dom", "costToCap": 1 },
+    { "id": "page-road", "name": "Page Road (3D World)", "class": "heavy_webgl_3d", "costToCap": 1 },
+    { "id": "flavor-spin", "name": "Flavor Spin (.glb)", "class": "heavy_webgl_3d", "costToCap": 1 },
+    { "id": "photo-tunnel", "name": "Photo Tunnel", "class": "heavy_webgl_3d", "costToCap": 1 },
+    { "id": "spiral-gallery", "name": "Spiral Gallery (WebGL)", "class": "heavy_webgl_3d", "costToCap": 1 },
+    { "id": "letter-portal", "name": "Letter Portal (SVG)", "class": "light_dom", "costToCap": 1 },
+    { "id": "liquid-motion", "name": "Liquid Motion / OGL Hero Plane", "class": "heavy_webgl_3d", "costToCap": 1 },
+    { "id": "liquid-transition", "name": "Liquid Displacement Transition", "class": "heavy_webgl_3d", "costToCap": 1 }
+  ]
+}
