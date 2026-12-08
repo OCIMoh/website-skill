@@ -20,6 +20,7 @@ Triggered by `web-01-strategy` during Substep 1.1 to lock in the creative filter
    - **Signature moment:** What is the one memorable interaction or visual people will screenshot?
 2. **Choose one primary website metaphor** (`docs/art-direction.md` §3):
    - Film · Magazine/editorial · Physical space · Stage/theatre · Archive/catalogue · Product to inspect · Map/journey · Poster · Book/zine · Tool/instrument · Game/playground · Conversation · Timeline/ritual · Living organism · Soundscape/rhythm · Letter/diary · Collage/scrapbook · Broadcast/retro media · Landscape/time of day.
+2b. **Go below the metaphor (required):** The list above is a starting point; "Film" or "Magazine" alone produces generic sites. With **zero reference websites**, propose **3 distinct physical metaphors** for how the real product/brand behaves (e.g. a candle catches slowly and dies slowly; a lock clicks; a tide returns), **1 signature interaction** derived from each, and **1 honest reason each could fail**. Let the **user pick 1**. Record the chosen `concept.physical_metaphor` and `concept.signature_interaction` in `docs/build-state.json`. If an idea would work unchanged on a different product, it is not specific enough: rewrite.
 3. **Define 3 to 5 visual principles** that every downstream choice (grid, type, imagery, motion) must obey, plus **one deliberate rule-break** and why.
 4. **Concept filter test:** Every later technique must answer *"does it reinforce the concept, or is it just a technique?"* If it is only a technique, cut it.
 

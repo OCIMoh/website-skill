@@ -21,14 +21,15 @@ Act as a **Film Director and Creative Art Director** writing a **Shot List / Sto
 3. **Assets (`web-03`):** Exact headlines, body copy, photography/video, fonts, and 3D/shader assets.
 4. **Design (`web-04`):** Chosen design philosophy, colour theory, typography rules, and grid containment vs. breakout plan.
 5. **Pattern & Component Contracts:** Read `.agent/skills/web-04a-site-blueprint/references/showcase-patterns.md` and `.agent/skills/web-05-components/references/component-contracts.md` to pick exact treatments, ARIA/keyboard contracts, and stay inside the global setpiece cap (`1 Heavy + 2 Light`).
-6. **Registry & Tokens:** Pick effect IDs strictly from `.agent/skills/web-06-motion/references/effects.registry.json` (`motion-tokens.json`) and validate the companion machine-readable storyboard (`docs/site-blueprint.json`) against `.agent/skills/web-04a-site-blueprint/references/blueprint.schema.json` by running `npm run lint:blueprint`.
+6. **Registry & Tokens:** The registry is a library of proven builds, not a closed menu. Per-scene choreography is invented in `web-06-motion` and may be declared under `custom_effects`. Validate `docs/site-blueprint.json` against `blueprint.schema.json` with `node scripts/lint-blueprint.mjs`.
 
-## Enhancement Options Gate (Guide the User Before Locking Blueprint)
+## Scene List First, Motion Later (replaces the fixed 3-choice gate)
 
-Before finalizing `docs/site-blueprint.json`, present **3 concise, opinionated choices** (each with a `(Recommended)` default and GPU/pacing tradeoff) so the user guides the site's motion signature:
-1. **Page / Act & Modal Transitions:** `route-transition` (curtain wipe `0.35–0.5s`), `doorway-arch` (`doorwayPassage` / `shapeFlight`), or `flip-layout` (`GSAP Flip`).
-2. **1 Heavy Signature Setpiece (Max `1` per site):** `particle-scatter` (interactive cursor particles), `liquid-motion` (OGL fluid), 3D gallery (`photo-tunnel` / `spiral-gallery`), or `none` (DOM-only).
-3. **Light DOM & Micro-Motion Accents (Up to `2` Light + standard):** `letter-portal`, `line-draw`, `kinetic-ink-fill`, interactive variable-font/magnetic type (`web-05-components`), or `tokens.popIn` modal/CTA feedback.
+Step 04a produces the scene list only: `id`, the scene's job, tone, intensity, join. Do NOT assign effects here. Effects, treatments and timelines are assigned one scene at a time by `web-06-motion` (Motion Director) inside the conductor loop (and calm scenes with `intensity <= 3` may stay intentionally simple).
+
+If `concept.signature_interaction` was not already chosen in Step 01a (`web-01a`), ask the user ONE question: "Which single moment should people remember?" and offer 3 options *derived from this site's concept* plus "something else". Do not offer the generic particle / liquid / doorway menu. Record the answer in `docs/build-state.json`.
+
+Every blueprint section must carry `treatment`, `signature_move` and `timeline[]` (see `blueprint.schema.json`) before it is considered designed.
 
 ## Output File & Simple Format
 

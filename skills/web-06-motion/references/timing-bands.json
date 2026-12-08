@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "note": "Per-scene timing envelopes. These REPLACE the single global durations as the thing the linter checks. motion-tokens.json durations are only defaults for scenes that do not override.",
+  "bands": [
+    { "intensity": [1, 3],  "beatDur": [0.45, 2.5], "needsAccentBeat": false, "minBeats": 2 },
+    { "intensity": [4, 6],  "beatDur": [0.30, 2.0], "needsAccentBeat": false, "minBeats": 2 },
+    { "intensity": [7, 10], "beatDur": [0.12, 2.0], "needsAccentBeat": true,  "minBeats": 3 }
+  ],
+  "accentBeatMaxDur": 0.4,
+  "contrastRatioMin": 2.5,
+  "treatmentBudget": { "maxUsesFormula": "max(2, ceil(sections / 5))", "distinctMinFraction": 0.6 },
+  "easeMonocultureMaxShare": 0.5,
+  "customEffectRequired": ["purpose", "physical_metaphor", "beats", "reduced_motion", "fallback", "perf_note"]
+}

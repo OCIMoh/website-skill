@@ -1,0 +1,111 @@
+{
+  "project": "WICK (example of a creative-complete blueprint)",
+  "provenance": "unverified",
+  "motionLanguage": {
+    "personality": ["dim", "warm", "patient"],
+    "easings": { "enter": "per-beat", "exit": "per-beat", "move": "per-beat", "scrubbed": "none" },
+    "durations": { "note": "per-scene timelines override global defaults" },
+    "reveals": { "text": "light-on-reveal", "image": "light-on-reveal", "section": "bridge" },
+    "signatureMoment": "match-strike-intro",
+    "reducedMotionFallback": "Static lit hero, no flicker, no cursor light follow."
+  },
+  "custom_effects": {
+    "match-strike-intro": {
+      "purpose": "Hero starts black; a match strikes and the light grows until the page is readable.",
+      "physical_metaphor": "Striking a match: spark, flare overshoot, settle to steady flame.",
+      "beats": ["dark hold", "spark", "flare overshoot", "settle"],
+      "reduced_motion": "Skip to final lit state.",
+      "fallback": "Static lit hero image.",
+      "perf_note": "One canvas overlay, destination-out holes, no layout reads during animation."
+    },
+    "dwell-ignite": {
+      "purpose": "Cards light up only while the cursor lingers.",
+      "physical_metaphor": "Wick catching: slow to catch, slower to die.",
+      "beats": ["catch", "burn", "drain"],
+      "reduced_motion": "Cards lit statically on focus.",
+      "fallback": "Hover/focus lights card.",
+      "perf_note": "Opacity/transform only."
+    },
+    "wax-pour-scrub": {
+      "purpose": "Scroll pours wax into the jar; fill level IS the scroll progress.",
+      "physical_metaphor": "Viscous liquid with a leading meniscus.",
+      "beats": ["fill", "meniscus ripple"],
+      "reduced_motion": "Jar shown full.",
+      "fallback": "Static full jar.",
+      "perf_note": "clip-path / transform only."
+    }
+  },
+  "sections": [
+    {
+      "section": "S1 Hero Strike", "component": "Hero.tsx", "tone": "dark", "intensity": 8,
+      "pin_travel_vh": 0, "join_type": "hard", "giant_type": true, "is_pinned": false,
+      "assets": [], "fallbacks": "Static lit hero.", "setpiece_id": null,
+      "treatment": "match-strike-light-growth",
+      "signature_move": "Page is black; a match strikes, flares past full brightness, then settles and the headline is revealed by the light.",
+      "effects": [{ "id": "match-strike-intro", "slot": "hero-overlay" }],
+      "timeline": [
+        { "id": "dark-hold", "what": "black screen, only a faint ember dot", "trigger": "load", "start": 0, "dur": 0.5, "ease": "none", "why": "silence before the strike" },
+        { "id": "spark", "what": "small bright spark", "trigger": "load", "start": 0.5, "dur": 0.12, "ease": "power3.out", "why": "instant snap = the strike" },
+        { "id": "flare", "what": "light radius overshoots to 1.35x", "trigger": "load", "start": 0.62, "dur": 0.35, "ease": "power2.out", "why": "overshoot sells heat" },
+        { "id": "settle", "what": "radius settles to 1.0x, headline revealed", "trigger": "load", "start": 0.97, "dur": 1.05, "ease": "sine.inOut", "why": "slow exhale after the burst" }
+      ]
+    },
+    {
+      "section": "S2 Manifesto", "component": "Manifesto.tsx", "tone": "dark", "intensity": 2,
+      "pin_travel_vh": 0, "join_type": "bridge", "assets": [], "fallbacks": "Static text.", "setpiece_id": null,
+      "treatment": "word-by-word-ember-fade",
+      "signature_move": "Each word of the paragraph glows briefly as the cursor light passes it, then cools to normal.",
+      "effects": [],
+      "timeline": [
+        { "id": "word-glow", "what": "word brightens", "trigger": "enter", "start": 0, "dur": 0.6, "ease": "sine.out", "why": "gentle so reading is not interrupted" },
+        { "id": "word-cool", "what": "word cools back", "trigger": "enter", "start": 0.6, "dur": 1.4, "ease": "power1.in", "why": "slow cool = afterglow" }
+      ]
+    },
+    {
+      "section": "S3 Scent Library", "component": "Library.tsx", "tone": "dark", "intensity": 6,
+      "pin_travel_vh": 0, "join_type": "hard", "assets": [], "fallbacks": "Cards lit on hover.", "setpiece_id": null,
+      "treatment": "dwell-to-ignite-cards",
+      "signature_move": "Cards stay dark until you linger on one; it catches slowly, burns, and its jar light spills onto neighbours.",
+      "effects": [{ "id": "dwell-ignite", "slot": "library-cards" }],
+      "timeline": [
+        { "id": "catch", "what": "card begins to glow", "trigger": "hover", "start": 0, "dur": 1.0, "ease": "power2.in", "why": "slow catch rewards patience" },
+        { "id": "spill", "what": "light spills onto neighbours", "trigger": "hover", "start": 0.7, "dur": 0.5, "ease": "sine.out", "why": "follows the card with lag" },
+        { "id": "drain", "what": "light drains when cursor leaves", "trigger": "hover", "start": 0, "dur": 1.6, "ease": "power1.out", "why": "drain slower than catch feels like wax cooling" }
+      ]
+    },
+    {
+      "section": "S4 The Pour", "component": "Pour.tsx", "tone": "dark", "intensity": 7,
+      "pin_travel_vh": 250, "join_type": "active", "is_pinned": true, "assets": [], "fallbacks": "Static full jar.", "setpiece_id": null,
+      "treatment": "scroll-is-the-liquid-level",
+      "signature_move": "While you scroll, wax pours into a jar and the fill level equals scroll progress, with a rippling meniscus.",
+      "effects": [{ "id": "wax-pour-scrub", "slot": "pour-jar" }, { "id": "sticky-scrub-scene", "slot": "pour-track" }],
+      "timeline": [
+        { "id": "fill", "what": "wax level rises", "trigger": "scrub", "span_vh": 250, "ease": "none", "why": "1:1 scroll = predictable" },
+        { "id": "ripple", "what": "meniscus ripple on each scroll impulse", "trigger": "scrub", "span_vh": 250, "ease": "none", "why": "secondary motion" },
+        { "id": "label", "what": "label fades in at 80%", "trigger": "enter", "start": 0, "dur": 0.35, "ease": "back.out(1.4)", "why": "quick pop as reward" }
+      ]
+    },
+    {
+      "section": "S5 Craft Details", "component": "Craft.tsx", "tone": "dark", "intensity": 4,
+      "pin_travel_vh": 0, "join_type": "bridge", "assets": [], "fallbacks": "Vertical list.", "setpiece_id": null,
+      "treatment": "drag-lantern-pan",
+      "signature_move": "Drag sideways and the cursor light is a lantern revealing craft photos that sit in the dark.",
+      "effects": [],
+      "timeline": [
+        { "id": "drag-follow", "what": "strip follows drag with inertia", "trigger": "click", "start": 0, "dur": 1.2, "ease": "power3.out", "why": "inertia = heavy strip" },
+        { "id": "photo-lift", "what": "photo under light lifts 8px", "trigger": "hover", "start": 0, "dur": 0.4, "ease": "power2.out", "why": "quick acknowledgement" }
+      ]
+    },
+    {
+      "section": "S6 Close", "component": "Close.tsx", "tone": "dark", "intensity": 2,
+      "pin_travel_vh": 0, "join_type": "bridge", "assets": [], "fallbacks": "Static footer.", "setpiece_id": null,
+      "treatment": "blow-out-ending",
+      "signature_move": "At the very bottom the light slowly shrinks to a single ember, and the Buy button is the last thing lit.",
+      "effects": [],
+      "timeline": [
+        { "id": "shrink", "what": "light shrinks to ember", "trigger": "enter", "start": 0, "dur": 1.5, "ease": "power2.inOut", "why": "slow = calm ending" },
+        { "id": "cta-lit", "what": "button stays lit", "trigger": "enter", "start": 1.2, "dur": 0.6, "ease": "sine.out", "why": "attention lands on CTA" }
+      ]
+    }
+  ]
+}

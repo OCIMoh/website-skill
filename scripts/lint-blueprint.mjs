@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { lintCreative, loadBands } from "./lint-creative.mjs";
 
 const ROOT = process.cwd();
 const VALID_PROVENANCE = new Set(["read", "snippet-only", "memory", "tested", "human-verified", "unverified"]);
@@ -98,7 +99,11 @@ export function lintBlueprint(blueprint, configs = loadMotionConfigs()) {
       }
       const entry = registry.effects[fx.id];
       if (!entry) {
-        errors.push(`REGISTRY: Unknown effect "${fx.id}" in "${label}"`);
+        if (blueprint.custom_effects?.[fx.id]) {
+          warnings.push(`CUSTOM-EFFECT: "${fx.id}" in "${label}" is not in the registry; it must be verified at runtime (beats checked by verify step)`);
+          continue;
+        }
+        errors.push(`REGISTRY: Unknown effect "${fx.id}" in "${label}" (declare it under blueprint.custom_effects with a full spec, or use a registry id)`);
         continue;
       }
       if (entry.requires_missing_pack) {
@@ -194,6 +199,10 @@ export function lintBlueprint(blueprint, configs = loadMotionConfigs()) {
       `PACING-FINAL-TOO-HOT: Final scene "${finalSec.section}" has intensity ${finalSec.intensity} (>3; prefer <=3 near-still finish)`,
     );
   }
+
+  const creative = lintCreative(blueprint, loadBands());
+  errors.push(...creative.errors);
+  warnings.push(...creative.warnings);
 
   return {
     summary: {

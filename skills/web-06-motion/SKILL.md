@@ -1,34 +1,61 @@
 ---
 name: web-06-motion
-description: "Step 06 Router (Motion): read only the single registry entry and recipe anchor needed for each effect declared in docs/site-blueprint.json."
+description: "Motion Director. Invents the choreography and timing for ONE scene at a time: diverge, kill, choose, write beats. The effect registry is inspiration and a tested-recipe library, not a closed menu."
 ---
 
-# Step 06 — Motion Router
+# Step 06 — Motion Director (one scene per call)
 
-> **Lazy-Load Rule (Never Load All References at Once):**
-> 1. Read [`motion-tokens.json`](./references/motion-tokens.json) (`provenance: tested`) and `docs/site-blueprint.json`.
-> 2. For **each** effect ID `X` named in a blueprint section, look up `X` in [`effects.registry.json`](./references/effects.registry.json).
-> 3. Open **only** the `anchor` listed on registry entry `X` (in `awwwards-motion-recipes.md`, `motion-effects-catalog.md`, or `setpiece-recipes.md`), plus [`lib/motion/`](../../../lib/motion/README.md) if vendored.
+You are called by the conductor with ONE scene. You return: `treatment`, `signature_move`, `timeline[]`, optional `custom_effects`, plus the log lines for `docs/build-state.json`.
+Read: `docs/build-state.json` (what is already used), the scene's job from the blueprint, `references/timing-bands.json`. Open `effects.registry.json` / recipes only AFTER step 2 below, and only the entries you end up using.
 
-## Mandatory Pre-Code Rules
+## 1. Ask the physical question
+Write one sentence: what is the *thing* in this scene (a flame, a ledger, a lock, a tide) and how does that thing behave in the real world? Motion comes from that behavior, not from a list of effects.
 
-1. **6-Point Motion Language Gate:** Verify `docs/site-blueprint.json` declares all 6 fields:
-   - `personality` (3 words)
-   - `easings` (`tokens.easings`: `enter`, `exit`, `move`, `scrubbed: "none"`)
-   - `durations` (`micro 0.2–0.35s`, `popIn 0.32s`, `route transition 0.35–0.5s`, `element reveal 0.8–1.2s`, `hero intro 1.0–1.6s`)
-   - `reveals` (Text, Image `settle.reveal: 1.16`, Section; Hero `settle.hero: 1.08`)
-   - `signatureMoment` (respecting `setpiece-ledger.json`: max `1` Heavy WebGL/3D + `<= 2` Light DOM-only)
-   - `reducedMotionFallback` (`(prefers-reduced-motion: reduce)` and `data-motion="reduced"`)
-2. **Spring Tokens Only:** Builder code selects `tokens.springPresets` (`smooth`, `snappy`, `bouncy`) or `tokens.popIn` (`0.92 → 1`, `back.out(1.5)`, `0.32s`). GSAP (`3.15.1`) has no native interruptible physics spring ease; use corrected WWDC ODE formulas (`lib/motion/spring.ts`, verified via `npm run test:spring`) only when an approved blueprint explicitly requests gesture springs.
-3. **Next.js / React 19 Lifecycle Contract:** Follow [`component-contracts.md`](../web-05-components/references/component-contracts.md):
-   - Use `useGSAP()` (`@gsap/react@2.1.2`) or `gsap.context()` cleanup for React 19 Strict Mode.
-   - Call `ScrollTrigger.refresh()` after `document.fonts.ready` and image decode.
-   - Use CSS `position: sticky` tracks (never GSAP `pin: true`); wrap hidden initial states cleanly; mount WebGL `ssr: false` on a single `gsap.ticker`; use `data-lenis-prevent` / `lenis.stop()` for modals/drawers.
-4. **Telemetry vs. Specs:** Reserve `countUp` strictly for live telemetry; Bento and spec tables MUST use masked `tabular-nums` reveals (`TASTE-AND-ART-DIRECTION.md`).
+## 2. Diverge: 4 candidates (not 1)
+Each candidate differs from the others on at least TWO axes:
+- trigger: load / scroll-scrub / enter / pointer-move / hover-dwell / click / drag / time-loop
+- what moves: text / image / mask / light / shape / canvas / camera / the page itself
+- spatial axis: x / y / depth / radial / none (opacity or scale only)
+- rhythm: snap / glide / hold-then-burst / ratchet / drift / elastic
+At least ONE candidate must not be in the registry. At least ONE must be a plain-and-quiet option (a scene that does nothing clever is allowed, if it is chosen on purpose).
 
-## Runnable Exit Checks (No Manual Checkboxes)
-- Run `npm run lint:blueprint` (`scripts/lint-blueprint.mjs`) → exit `0`.
-- Run `npm run test:spring` (`scripts/test-spring-ode.mjs`) → exit `0`.
-- Run `npm run typecheck` (`tsc --noEmit`) → exit `0`.
+## 3. Kill
+Reject candidates with a one-line reason each, using these tests:
+- **Swap test:** could this be dropped into a different brand's site unchanged? Kill.
+- **Repeat test:** same treatment as the previous scene or already in `treatments_used`? Kill (or change two axes).
+- **Neighbor test:** same trigger AND same rhythm as the neighboring scene? Kill.
+- **Cost test:** breaks mobile, the setpiece caps, or reduced-motion? Kill or simplify.
+- **Purpose test:** if the scene's job is "let them read", does the motion help reading? If not, kill.
+Pick the survivor that best serves the scene's job.
 
-**Next Step:** Proceed to `web-07-engineering`.
+## 4. Write the timeline (this is where timing stops being "off")
+For every beat: `id, what, trigger, start, dur, ease, why`.
+- `why` is required: weight, distance, emphasis, or reading time ("0.12s snap = the strike", "1.4s drain = wax cooling").
+- Durations come from the band for the scene's intensity (`timing-bands.json`), but you choose inside it. Do NOT copy the global `durations` block into every scene.
+- Make beats DIFFER in length. A scene with three beats of 0.8s feels mechanical. Aim for at least a 2.5x spread between the shortest and longest in scenes of intensity >= 4.
+- High-intensity scenes need one snap (<= 0.4s). Low-intensity scenes breathe (>= 0.45s) and hold.
+- Pick easing per ROLE, not per site: snap = `power3.out` / `expo.out`; glide = `sine.inOut`; settle after overshoot = `power2.out` / `back.out(1.2-1.6)`; exit = `power2.in` shorter than enter; drag/inertia = `power3.out`; scrub = `none`.
+- Layered motion: followers lag leaders by 60-140ms (use `start` offsets), never all on the same start.
+- Scrub beats use `span_vh`, no duration.
+- Read distance and mass: heavy/large things take longer and ease more; small/light things snap.
+
+## 5. Custom effects
+If the survivor is not in the registry, add it to `blueprint.custom_effects[id]` with: `purpose, physical_metaphor, beats[], reduced_motion, fallback, perf_note`. The linter accepts it with a warning; the timing verifier checks it for real. Constraints still binding: only `transform`/`opacity`/`clip-path` or one canvas, no layout reads during animation, one GSAP ticker, `useGSAP()` cleanup, Lenis-safe.
+
+## 6. Use the registry as a library, not a menu
+If a registry effect is the right answer (e.g. `lenis-sync`, `sticky-scrub-scene`, `masked-text-reveal`), use it and cite the id. If you use one, still give it a scene-specific timeline. The registry tells you HOW to build something proven; it does not tell you WHAT the scene should do.
+
+## 7. Return
+```
+treatment: <kebab-case name that describes THIS scene's motion>
+signature_move: <one sentence: what the visitor sees that exists only in this scene>
+options_considered: [4 one-liners]
+killed_because: [one line each]
+timeline: [...]
+```
+Then the conductor writes these into the blueprint and state.
+
+## Binding rules from the old router (kept)
+React 19 / Next lifecycle contract, `useGSAP()` cleanup, `ScrollTrigger.refresh()` after fonts and image decode, CSS `position: sticky` instead of GSAP `pin: true`, WebGL on a single ticker, `data-lenis-prevent` for modals, `prefers-reduced-motion` always honored. Heavy/light setpiece caps in `setpiece-ledger.json` still apply.
+
+Exit checks: `node scripts/lint-blueprint.mjs` exit 0, `node scripts/gen-timelines.mjs`, then (after build) `node scripts/verify-timing.mjs <url>` exit 0.

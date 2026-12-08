@@ -3,49 +3,209 @@
   "title": "SiteBlueprintSchema",
   "description": "Schema for docs/site-blueprint.json. Provenance enum: read | snippet-only | memory | tested | human-verified | unverified.",
   "type": "object",
-  "required": ["project", "provenance", "motionLanguage", "sections"],
+  "required": [
+    "project",
+    "provenance",
+    "motionLanguage",
+    "sections"
+  ],
   "properties": {
-    "project": { "type": "string" },
+    "project": {
+      "type": "string"
+    },
     "provenance": {
       "type": "string",
-      "enum": ["read", "snippet-only", "memory", "tested", "human-verified", "unverified"]
+      "enum": [
+        "read",
+        "snippet-only",
+        "memory",
+        "tested",
+        "human-verified",
+        "unverified"
+      ]
     },
     "motionLanguage": {
       "type": "object",
-      "required": ["personality", "easings", "durations", "reveals", "signatureMoment", "reducedMotionFallback"]
+      "required": [
+        "personality",
+        "easings",
+        "durations",
+        "reveals",
+        "signatureMoment",
+        "reducedMotionFallback"
+      ]
     },
     "sections": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["section", "tone", "intensity", "pin_travel_vh", "join_type", "assets", "effects", "fallbacks", "setpiece_id"],
+        "required": [
+          "section",
+          "tone",
+          "intensity",
+          "pin_travel_vh",
+          "join_type",
+          "assets",
+          "effects",
+          "fallbacks",
+          "setpiece_id"
+        ],
         "properties": {
-          "section": { "type": "string" },
-          "component": { "type": "string" },
-          "triggerId": { "type": ["string", "null"] },
-          "tone": { "type": "string", "enum": ["dark", "light", "mixed"] },
-          "intensity": { "type": "integer", "minimum": 1, "maximum": 10 },
-          "pin_travel_vh": { "type": "number", "minimum": 0 },
-          "join_type": { "type": "string", "enum": ["hard", "bridge", "active"] },
-          "giant_type": { "type": "boolean" },
-          "is_pinned": { "type": "boolean" },
-          "component_contract": { "type": "string" },
-          "assets": { "type": "array", "items": { "type": "string" } },
+          "section": {
+            "type": "string"
+          },
+          "component": {
+            "type": "string"
+          },
+          "triggerId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "dark",
+              "light",
+              "mixed"
+            ]
+          },
+          "intensity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "pin_travel_vh": {
+            "type": "number",
+            "minimum": 0
+          },
+          "join_type": {
+            "type": "string",
+            "enum": [
+              "hard",
+              "bridge",
+              "active"
+            ]
+          },
+          "giant_type": {
+            "type": "boolean"
+          },
+          "is_pinned": {
+            "type": "boolean"
+          },
+          "component_contract": {
+            "type": "string"
+          },
+          "assets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "effects": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["id", "slot"],
+              "required": [
+                "id",
+                "slot"
+              ],
               "properties": {
-                "id": { "type": "string" },
-                "slot": { "type": "string", "minLength": 1 }
+                "id": {
+                  "type": "string"
+                },
+                "slot": {
+                  "type": "string",
+                  "minLength": 1
+                }
               }
             }
           },
-          "fallbacks": { "type": "string" },
-          "setpiece_id": { "type": ["string", "null"] }
+          "fallbacks": {
+            "type": "string"
+          },
+          "setpiece_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "treatment": {
+            "type": "string",
+            "minLength": 3,
+            "description": "Kebab-case name of how THIS scene moves. Required when intensity >= 3."
+          },
+          "signature_move": {
+            "type": "string",
+            "minLength": 25,
+            "description": "One sentence: what the visitor sees that is unique to this scene."
+          },
+          "timeline": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "what",
+                "trigger",
+                "ease"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "what": {
+                  "type": "string"
+                },
+                "trigger": {
+                  "type": "string",
+                  "enum": [
+                    "load",
+                    "enter",
+                    "scrub",
+                    "hover",
+                    "click",
+                    "time"
+                  ]
+                },
+                "start": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "dur": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "span_vh": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "ease": {
+                  "type": "string"
+                },
+                "why": {
+                  "type": "string"
+                }
+              }
+            }
+          }
         }
+      }
+    },
+    "custom_effects": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "purpose",
+          "physical_metaphor",
+          "beats",
+          "reduced_motion",
+          "fallback",
+          "perf_note"
+        ]
       }
     }
   }

@@ -1,0 +1,19 @@
+{
+  "project": "",
+  "phase": "strategy",
+  "concept": { "one_line": "", "physical_metaphor": "", "signature_interaction": "" },
+  "treatments_used": [],
+  "scenes": [
+    {
+      "id": "scene-01",
+      "status": "todo",
+      "treatment": null,
+      "signature_move": null,
+      "options_considered": [],
+      "killed_because": [],
+      "carry_forward": "",
+      "verified": { "lint": false, "frames_checked": false, "timing_checked": false, "evidence": "" }
+    }
+  ],
+  "log": []
+}
