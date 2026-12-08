@@ -5,24 +5,23 @@ description: "Step 02 of the 7-part website workflow (Research): gather visual, 
 
 # Step 02 — Research
 
-Corresponds to **02 — Research** in `docs/website-systems-inventory.md` (§3, §5.02) and **Stage 01 & Stage 08** in `docs/development-sequence.md`.
+Live browser visual & interaction research before prototyping or designing. Do NOT rely on text-only web search summaries—text search cannot show layout, typography scale, lighting, or scroll pacing.
 
 ## Substeps & Triggered Skills
 
 Execute these substeps in order, reading and applying each triggered skill's `SKILL.md`:
 
-1. **Substep 2.1 — Visual, Interaction & Typography Reference Audit**
+1. **Substep 2.1 — Live Browser Reference Audit**
+   - **Action:** Open **2–3 live award/editorial websites** (e.g. from Awwwards, Godly, Lapa Ninja, or SiteInspire) in a real browser / Playwright, scroll through them, and capture `1280x720` screenshots.
    - **Trigger:** `web-02a-reference-audit` (`.agent/skills/web-02a-reference-audit/SKILL.md`)
-   - **Goal:** Deconstruct 3–5 curated references across layout, typography, photography, and interaction without copying.
+   - **Goal:** Extract concrete visual grammar (display-to-body type ratio, negative space, lighting, camera/scroll stage mechanics) without copying brand identity.
 2. **Substep 2.2 — Technical Feasibility Prototyping**
    - **Trigger:** `antislop` + `frontend-design` (`.agent/skills/frontend-design/SKILL.md`) for DOM/CSS/scroll experiments; add `threejs-shaders` (`.agent/skills/threejs-shaders/SKILL.md`) or `shader-programming-glsl` (`.agent/skills/shader-programming-glsl/SKILL.md`) if WebGL/GPU rendering is required.
-   - **Goal:** Validate the riskiest interaction or visual effect with a minimal working prototype using the simplest suitable technology (`docs/development-sequence.md` §4).
+   - **Goal:** Validate the riskiest interaction or visual effect with a minimal working prototype using the simplest suitable technology (never inline SVG product art).
 
 ## Exit Criteria (Checklist)
 
-- [ ] Visual reference collection audited
-- [ ] Website interaction references documented
-- [ ] Typography and photography references selected
-- [ ] Technical feasibility verified via small prototype (when needed)
-
-**Next Step:** Proceed to `web-03-assets`.
+- [ ] 2–3 live reference URLs opened in browser and screenshotted
+- [ ] Visual grammar (type scale, margins, lighting) and scroll-stage mechanics extracted
+- [ ] Typography and photography/video/WebGL direction selected
+- [ ] Technical feasibility verified via isolated `/prototype`

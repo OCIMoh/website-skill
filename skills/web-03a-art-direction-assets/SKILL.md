@@ -13,10 +13,10 @@ Triggered by `web-03-assets` during Substep 3.1 to curate and validate all visua
 
 ## Procedure
 
-1. **Respect `antislop` R-23:** Never generate or invent visual assets silently—ask or confirm with the user before creating new assets.
+1. **Respect `antislop` R-23 & No Inline SVG Product Art:** Never generate or invent visual assets silently—ask or confirm with the user before creating new assets. **Never draw products, hardware, or scenes as inline SVG illustrations.** Use generated studio photography, scroll-driven JPEG frame sequences on `<canvas>`, or real WebGL/shaders.
 2. **Lock art direction per asset layer:**
    - **Photography & video:** Subject matter, framing/cropping, lighting, colour grade, lens feel, consistency across all shots.
-   - **Typography:** Expressive display face + quiet body face (or mono), variable/static weights, licensing. Prefer a single **variable font** file (`wght`, `wdth`, `opsz`, `GRAD`) over multiple static weights to cut HTTP requests and enable dark-mode grade compensation ([Google Fonts Knowledge](https://fonts.google.com/knowledge)).
+   - **Typography:** Expressive display face + quiet body face (or mono), variable/static weights, licensing. **Actually load fonts locally** (`next/font/local` or `@fontsource`)—never reference font names in CSS without bundling the font files (zero system fallbacks, zero external CDNs).
      - *Sourcing references:* [Fontshare](https://www.fontshare.com/) (commercial-free curated families), [Google Fonts](https://fonts.google.com/) (open variable families), and indie foundries like Pangram Pangram (for distinctive editorial/display type). Verify real-world pairings via [Fonts In Use](https://www.fontsinuse.com/) and [Typewolf](https://typewolf.com/).
    - **Icons, logos & graphics:** Single consistent icon family (e.g., Lucide, Phosphor) and stroke/geometry language.
    - **Textures, surfaces & 3D:** Grain, paper, overlays, HDRIs, 3D models (e.g., Poly Haven CC0).

@@ -15,11 +15,11 @@ You are the program counter. The other skills are functions you CALL. The state 
 | phase | call | must write before moving on |
 |---|---|---|
 | strategy | `web-01-strategy` (+ `web-01a`) | 3 physical metaphors + signature interactions (with failure reasons); **user picks 1** -> `concept.one_line`, `concept.physical_metaphor`, `concept.signature_interaction` |
-| prototype | `web-06-motion` + 1 isolated file | build & browser-verify **only** the signature interaction alone first; do not build `Navbar`/sections until it feels right |
-| research | `web-02-research` | mechanic-only lookup for the chosen concept/prototype (steal 1 mechanic per ref, not the look) |
-| assets | `web-03-assets` | asset list + what is real vs placeholder |
-| design | `web-04-design` | palette, type, grid, 3-word motion feel |
-| scenes | `web-04a-site-blueprint` | scene list ONLY: id, job-of-the-scene, intensity, tone. No effects yet. |
+| research | `web-02-research` | open 2–3 live Awwwards/Godly/editorial URLs in a browser, screenshot at `1280x720`, extract type scale, spacing, lighting, and scroll-stage mechanics |
+| prototype | `web-06-motion` + 1 isolated file | build & browser-verify **only** the signature interaction alone first (using real media/canvas/WebGL, never inline SVG product art) |
+| assets | `web-03-assets` | real photography, frame-sequenced video, or WebGL/shader assets + self-hosted font files (no inline SVG product art; no system font fallback) |
+| design | `web-04-design` | palette, display-to-body type ratio (`>= 4:1`), grid, 3-word motion feel |
+| scenes | `web-04a-site-blueprint` | scene list ONLY: id, job-of-the-scene, intensity, tone. Must include at least 1 continuous sticky/scroll-scrubbed stage (`pin_travel_vh >= 150`). |
 
 Show the user the 3 concept options in `strategy` and wait for their pick. After `scenes`, show the scene list and continue unless they object.
 
@@ -29,13 +29,14 @@ for scene in scenes:
   A. LOAD     read state: treatments_used, previous scene's carry_forward, concept
   B. DESIGN   if intensity >= 4: call web-06-motion (Motion Director) for THIS scene
               -> status = "designing"; fill options_considered (>=3), killed_because, treatment, signature_move
-              if intensity <= 3 (calm): keep it simple on purpose (set calm: true or a light treatment + timeline)
+              if intensity <= 3 (calm): keep it intentionally simple (set calm: true or a light treatment + timeline)
               -> write the scene's treatment / signature_move / timeline[] / custom_effects into docs/site-blueprint.json
   C. CHECK    node scripts/lint-blueprint.mjs   (fix every error; read every warning)
   D. BUILD    node scripts/gen-timelines.mjs ; then web-05-components for this scene only
               -> status = "building"; components import TIMELINES, call probe() on every beat
-  E. VERIFY   desktop + 390px mobile; frames at each beat start/end; node scripts/verify-timing.mjs <url>
-              -> set verified.{lint,frames_checked,timing_checked}=true and write evidence (paths, measured numbers)
+              -> NO inline SVG product/scene illustrations; NO disconnected opacity+y fade-in blocks
+  E. VERIFY   desktop (`1280x720`) + mobile (`390x844`); save screenshots to `artifacts/verify/<scene>-{desktop,mobile}.png` at beat start/end; node scripts/verify-timing.mjs <url>
+              -> set verified.{lint,frames_checked,timing_checked}=true and write evidence (saved screenshot paths, measured numbers)
   F. UPDATE   status = "verified"; append treatment to treatments_used; write carry_forward
               (what the next scene must know: colors left on, light level, scroll position, tone)
               -> node scripts/check-state.mjs must print "state OK"
@@ -43,12 +44,14 @@ for scene in scenes:
 ```
 Never batch scenes. Never design all scenes' motion in one pass (that is how every scene ends up the same).
 
-## 3. Closing pass + Fresh-Context Review
+## 3. Closing pass + Vision Critic Review
 Whole-page: scroll top to bottom at normal speed, check joins between scenes, reduced-motion, mobile (`390px`), `web-07-engineering`. Re-run lint, check-state, verify-timing.
-Then spawn a **fresh-context reviewer subagent** that sees ONLY `concept` + captured desktop/mobile screenshots/frames (not the code or chat history) and asks:
-1. Does anything clip, overlap, or break on desktop or `390px` mobile?
-2. Could any scene sit on a generic SaaS/template site unchanged?
-Fix any flagged issues and re-verify before finishing. Final message: scene list with treatment names, what was killed and why, reviewer findings, and anything unverified.
+Then spawn a **fresh-context Vision Critic subagent** that sees ONLY `concept` + the saved `artifacts/verify/*.png` screenshots (not the code or chat history) and must REJECT the build if any of these are true:
+1. Any viewport clips, overflows, or breaks on desktop (`1280x720`) or mobile (`390x844`).
+2. The hero looks like a boxed widget or inline SVG diagram instead of a full-bleed cinema frame.
+3. Sections are just stacked boxes with `opacity`/`y` fades instead of 1 continuous visual stage transforming across scroll.
+4. Fonts fell back to system defaults or display-to-body contrast is weak.
+Fix any flagged issues and re-verify before finishing. Final message: scene list with treatment names, what was killed and why, Vision Critic findings, and anything unverified.
 
 ## Rules
 - Resume from state, never from memory.

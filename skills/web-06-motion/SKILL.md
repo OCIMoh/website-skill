@@ -8,8 +8,10 @@ description: "Motion Director. Invents the choreography and timing for ONE scene
 You are called by the conductor with ONE scene. You return: `treatment`, `signature_move`, `timeline[]`, optional `custom_effects`, plus the log lines for `docs/build-state.json`.
 Read: `docs/build-state.json` (what is already used), the scene's job from the blueprint, `references/timing-bands.json`. Open `effects.registry.json` / recipes only AFTER step 2 below, and only the entries you end up using.
 
-## 1. Ask the physical question
+## 1. Ask the physical question & protect the continuous stage
 Write one sentence: what is the *thing* in this scene (a flame, a ledger, a lock, a tide) and how does that thing behave in the real world? Motion comes from that behavior, not from a list of effects.
+
+**One continuous world, not 5 boxed widgets:** The site as a whole must have at least **1 continuous sticky/scroll-scrubbed stage** (`pin_travel_vh >= 150`) where the subject/camera/light transforms across scroll. Do NOT kill scroll-scrub stages just to fall back to `y: 14, opacity: 0` entrance fades. Per-scene treatments choreograph how elements enter, transform, and hand off within that shared world.
 
 ## 2. Diverge: 4 candidates (not 1)
 Each candidate differs from the others on at least TWO axes:
